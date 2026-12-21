@@ -2,3 +2,5 @@
 .wa{transform:translateY(calc(100% + 40px + env(safe-area-inset-bottom,0px)));opacity:0;visibility:hidden;transition:transform .35s var(--curva),opacity .25s,visibility 0s linear .35s}
 .wa.ver{transform:none;opacity:1;visibility:visible;transition:transform .35s var(--curva),opacity .25s,visibility 0s}
 body.con-aviso .wa{visibility:hidden}
+.cab{background:var(--papel);backdrop-filter:none;-webkit-backdrop-filter:none}
+.cab:has(~ .gr){position:relative}
