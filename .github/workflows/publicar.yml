@@ -1,0 +1,55 @@
+# Copia la web de Sena desde Cloudflare (donde se sube el zip) y la publica en GitHub Pages.
+# Se ejecuta sola cada 6 horas, al cambiar algo aqui, o a mano con "Run workflow".
+name: Publicar web
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copiar la web desde Cloudflare
+        env:
+          ORIGEN: https://little-thunder-8cbb.senaelmago.workers.dev
+        run: |
+          set -euo pipefail
+          mkdir -p sitio
+          cd sitio
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL --retry 3 "$ORIGEN/$f" -o "$f"
+          done < ../lista.txt
+          # Por si se anaden paginas o fotos nuevas que no estan en lista.txt
+          wget -q -r -l inf -nH -p -e robots=off --reject-regex '[?]' "$ORIGEN/" || true
+          touch .nojekyll
+          grep -q "Mago Sena" index.html
+          echo "Archivos copiados: $(find . -type f | wc -l)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+
+      - id: despliegue
+        uses: actions/deploy-pages@v4
