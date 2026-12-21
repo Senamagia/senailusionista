@@ -42,6 +42,7 @@ jobs:
           # Por si se anaden paginas o fotos nuevas que no estan en lista.txt
           wget -q -r -l inf -nH -p -e robots=off --reject-regex '[?]' "$ORIGEN/" || true
           touch .nojekyll
+          test -f ../parche.css && cat ../parche.css >> assets/css/sena.css || true
           grep -q "Mago Sena" index.html
           echo "Archivos copiados: $(find . -type f | wc -l)"
 
