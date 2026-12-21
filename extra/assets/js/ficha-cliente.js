@@ -12,7 +12,7 @@ document.getElementById('lo-hablado').innerHTML =
 '<div class="t-cab"><span>Tu evento</span><b>Sena · Ilusionista</b></div>' +
 '<div class="t-main"><div class="t-fecha"><span class="mes">' + esc(mes.slice(0, 3)) + '</span><span class="dia">' + dia + '</span><span class="ano">' + ano + '</span></div>' +
 '<div class="t-tit"><small>' + esc(datos.e || 'Evento') + '</small><strong>' + esc(datos.n || '') + '</strong><span>' + esc(sem) + '</span></div></div>' +
-'<div class="t-corte"></div><dl class="t-datos">' + celda('Invitados', datos.i ? 'Unos ' + datos.i.toLowerCase() : '') + celda('Niños', ninos) + celda('Actuación', datos.a, 'ancha') + '</dl>';
+'<div class="t-corte"></div><dl class="t-datos">' + celda('Invitados', datos.i ? (datos.i.charAt(0) > '9' ? datos.i : 'Unos ' + datos.i) : '') + celda('Niños', ninos) + celda('Actuación', datos.a, 'ancha') + '</dl>';
 var pasos = [].slice.call(form.querySelectorAll('.paso')), i = 0,
 barra = document.querySelector('.barra-p i'), num = document.querySelector('.num'),
 atras = form.querySelector('.atras'), sigue = form.querySelector('.sigue');
