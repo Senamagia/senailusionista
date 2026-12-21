@@ -37,7 +37,7 @@ jobs:
           while IFS= read -r f; do
             [ -z "$f" ] && continue
             mkdir -p "$(dirname "$f")"
-            curl -fsSL --retry 3 "$ORIGEN/$f" -o "$f"
+            curl -fsSL --retry 3 "$ORIGEN/$f" -o "$f" || true
           done < ../lista.txt
           # Por si se anaden paginas o fotos nuevas que no estan en lista.txt
           wget -q -r -l inf -nH -p -e robots=off --reject-regex '[?]' "$ORIGEN/" || true
