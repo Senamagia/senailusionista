@@ -43,6 +43,10 @@ jobs:
           wget -q -r -l inf -nH -p -e robots=off --reject-regex '[?]' "$ORIGEN/" || true
           touch .nojekyll
           test -f ../parche.css && cat ../parche.css >> assets/css/sena.css || true
+          cp -r ../extra/. ./ || true
+          pip install --quiet --break-system-packages pillow || true
+          curl -fsSL -o /tmp/m.ttf https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf || true
+          python3 ../og.py . /tmp/m.ttf || true
           grep -q "Mago Sena" index.html
           echo "Archivos copiados: $(find . -type f | wc -l)"
 
