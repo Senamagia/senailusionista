@@ -31,6 +31,6 @@ for k in range(5):
     cx, cy, R = x + 22 + k * 52, 418, 22
     pts = [(cx + (R if j % 2 == 0 else R * .45) * math.sin(math.pi * j / 5), cy - (R if j % 2 == 0 else R * .45) * math.cos(math.pi * j / 5)) for j in range(10)]
     d.polygon(pts, fill=ORO)
-d.multiline_text((x, 458), '¿Me ayudan con\nuna reseña?', font=f(32, 600), fill=PAPEL, spacing=8)
+d.multiline_text((x, 458), '¿Me ayudas con\nuna reseña?', font=f(32, 600), fill=PAPEL, spacing=8)
 img.save(raiz + '/assets/og/gracias.jpg', quality=86, optimize=True)
 print('imagen gracias.jpg creada')
