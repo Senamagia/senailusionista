@@ -31,7 +31,7 @@ e: valor(q('e')), i: valor(q('i')), k: valor(q('k')), ed: valor(q('ed')), a: val
 };
 var enlace = location.origin + '/ficha/#' + b64(d);
 var nombre = d.n.split(' ')[0];
-var msg = '¡Hola' + (nombre ? ', ' + nombre : '') + '! Soy Sena. Como te comenté, te dejo la ficha del evento para tenerlo todo apuntado. Es un minuto:\n' + enlace;
+var msg = '¡Hola' + (nombre ? ', ' + nombre : '') + '! Soy Sena 😊 Te dejo la ficha de tu evento con lo que hablamos. Solo tienes que confirmar y completar 4 datos de logística (hora, dirección, acceso…). Se hace en un minuto desde el móvil y me ayuda a que ese día todo salga perfecto:\n' + enlace;
 var tel = nueva.tel.value.replace(/\D/g, ''); if (tel.length === 9) tel = '34' + tel;
 location.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(msg);
 });
