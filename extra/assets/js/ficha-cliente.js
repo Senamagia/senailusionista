@@ -1,12 +1,12 @@
 (function(){var F=window.F,txt=F.txt,valor=F.valor,b64=F.b64,deb64=F.deb64,fechaBonita=F.fechaBonita,fechaCorta=F.fechaCorta,CLAVE=F.CLAVE,WA_SENA=F.WA_SENA;
 var form = document.getElementById('ficha'); if (!form) return;
-var datos = {}; try { datos = deb64(location.hash.slice(1)); } catch (e) {}
+var datos = {}; try { datos = F.decodifica(location.hash.slice(1)); } catch (e) {}
 var nombre = (datos.n || '').split(' ')[0];
 if (nombre) document.getElementById('hola').textContent = '¡Hola, ' + nombre + '!';
 var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
 var fd = datos.f ? new Date(datos.f + 'T12:00') : null;
 var mes = fd ? fd.toLocaleDateString('es-ES', { month: 'long' }) : '', dia = fd ? fd.getDate() : '–', ano = fd ? fd.getFullYear() : '', sem = fd ? fd.toLocaleDateString('es-ES', { weekday: 'long' }) : '';
-var ninos = datos.k === 'Sí' ? (datos.ed ? datos.ed.replace(/^De /, '') + ' años' : 'Sí') : (datos.k || '');
+var ninos = datos.k === 'Sí' ? (datos.ed ? datos.ed.split(', ').map(function (x, j) { x = /\d$/.test(x) ? x + ' años' : x; return j ? x.toLowerCase() : x; }).join(', ') : 'Sí') : (datos.k || '');
 var celda = function (t, v, cls) { return v ? '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + t + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
 document.getElementById('lo-hablado').innerHTML =
 '<div class="t-cab"><span>Tu evento</span><b>Sena · Ilusionista</b></div>' +
