@@ -46,7 +46,7 @@ jobs:
           cp -r ../extra/. ./ || true
           pip install --quiet --break-system-packages pillow || true
           curl -fsSL -o /tmp/m.ttf https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf || true
-          python3 ../og.py . /tmp/m.ttf || true
+          python3 ../og.py . /tmp/m.ttf || true; python3 ../og_ficha.py . /tmp/m.ttf || true
           grep -q "Mago Sena" index.html
           echo "Archivos copiados: $(find . -type f | wc -l)"
 
