@@ -1,0 +1,55 @@
+
+/* === Ajustes 28-12-2026: portada con titular protagonista === */
+.lado{max-width:none}
+.lado .titular{margin:0;font-family:var(--m);font-weight:800;font-size:clamp(36px,10.4vw,58px);line-height:.98;letter-spacing:-.035em;color:var(--tinta);text-wrap:balance;max-width:13em}
+.lado .sub{margin:0;font-size:19px;line-height:1.45}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.acciones [hidden]{display:none!important}
+.btn-sec{background:transparent!important;color:var(--tinta)!important;box-shadow:inset 0 0 0 2px var(--tinta)}
+.sello-foco.remate{justify-self:center;font-size:clamp(17px,4.8vw,24px);border-width:3px;max-width:none}
+@media (max-width:899px){
+  .escena{padding-top:calc(78px + env(safe-area-inset-top,0px));gap:26px}
+  .lado{position:relative;z-index:1;background:var(--papel);box-shadow:0 0 0 100vmax var(--papel);clip-path:inset(-100vmax -100vmax 0 -100vmax);padding-bottom:8px}
+}
+@keyframes barre-c{from{clip-path:polygon(50% 0,70% 0,60% 100%,40% 100%)}to{clip-path:polygon(46% 0,66% 0,64% 100%,44% 100%)}}
+@media (min-width:900px){
+  .escena{grid-template-columns:minmax(0,1.2fr) auto minmax(0,.8fr);gap:44px}
+  .lado{grid-column:1;justify-self:start;gap:18px}
+  .lado .titular{font-size:clamp(44px,4.4vw,70px)}
+  .naipe-foto{grid-column:2}
+  .sello-foco.remate{grid-column:3;justify-self:start;align-self:center;font-size:clamp(20px,1.9vw,28px)}
+  .haz,.capa-nombre.luz{clip-path:polygon(50% 0,70% 0,60% 100%,40% 100%);animation-name:enciende,barre-c}
+}
+/* Servicios más compactos y opinión justo después */
+.tipo{padding-block:clamp(44px,7vw,80px)}
+.tipo .ancho{gap:16px}
+.tipo .foto{aspect-ratio:16/10}
+.opinion{position:relative;z-index:1;background:var(--papel);color:var(--tinta);padding-block:clamp(56px,8vw,110px)}
+.opinion .nota{margin-top:18px}
+.opinion .nota a{color:inherit}
+@media (min-width:900px){
+  .tipo{min-height:0;padding-block:72px}
+  .tipo .foto{aspect-ratio:4/3;max-height:58vh}
+  .tipo h3{font-size:clamp(56px,6.4vw,120px)}
+}
+/* Menú completo en escritorio */
+.nav-escritorio{display:none}
+@media (min-width:1100px){
+  .cab .abrir{display:none}
+  .nav-escritorio{display:block;position:fixed;top:env(safe-area-inset-top,0px);left:0;background:var(--rojo);border-radius:0 0 16px 0;padding:0 10px 0 max(10px,env(safe-area-inset-left,0px))}
+  .nav-escritorio ul{display:flex;margin:0;padding:0;list-style:none}
+  .nav-escritorio a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--papel);font-family:var(--m);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:8px}
+  .nav-escritorio a:hover{text-decoration:underline;text-underline-offset:4px}
+  .nav-escritorio a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+}
+/* Aviso de cookies compacto */
+.aviso-cookies{padding:14px 14px 12px;gap:10px;border-radius:16px}
+.aviso-cookies p{font-size:14px;line-height:1.42}
+.aviso-cookies p b{font-size:15px;margin-bottom:2px}
+.aviso-cookies button{min-height:44px;font-size:15px}
+@media (min-width:900px){.aviso-cookies{left:auto;right:24px;bottom:24px;margin:0;max-width:420px}}
+.campo-fecha>label:first-child{display:contents}
+.sin-fecha{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:rgba(246,235,221,.85);cursor:pointer;min-height:32px}
+.sin-fecha input{width:18px;height:18px;accent-color:var(--rojo);margin:0}
+.campo input:disabled{opacity:.45}
+.campo .sin-fecha input{min-height:0;padding:0;border-radius:4px;flex:none}
