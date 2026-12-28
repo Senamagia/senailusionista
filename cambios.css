@@ -32,16 +32,6 @@
   .tipo .foto{aspect-ratio:4/3;max-height:58vh}
   .tipo h3{font-size:clamp(56px,6.4vw,120px)}
 }
-/* Menú completo en escritorio */
-.nav-escritorio{display:none}
-@media (min-width:1100px){
-  .cab .abrir{display:none}
-  .nav-escritorio{display:block;position:fixed;top:env(safe-area-inset-top,0px);left:0;background:var(--rojo);border-radius:0 0 16px 0;padding:0 10px 0 max(10px,env(safe-area-inset-left,0px))}
-  .nav-escritorio ul{display:flex;margin:0;padding:0;list-style:none}
-  .nav-escritorio a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--papel);font-family:var(--m);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:8px}
-  .nav-escritorio a:hover{text-decoration:underline;text-underline-offset:4px}
-  .nav-escritorio a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
-}
 /* Aviso de cookies compacto */
 .aviso-cookies{padding:14px 14px 12px;gap:10px;border-radius:16px}
 .aviso-cookies p{font-size:14px;line-height:1.42}
