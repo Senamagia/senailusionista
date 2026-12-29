@@ -43,3 +43,50 @@
 .sin-fecha input{width:18px;height:18px;accent-color:var(--rojo);margin:0}
 .campo input:disabled{opacity:.45}
 .campo .sin-fecha input{min-height:0;padding:0;border-radius:4px;flex:none}
+/* Móvil: servicios en tarjetas compactas */
+@media (max-width:899px){
+  .tipos{display:grid;gap:12px;padding:20px 16px 28px;background:var(--papel)}
+  .tipo{position:relative;min-height:0;display:block;padding:16px;border-radius:20px;overflow:hidden}
+  .tipo .ancho{width:auto;padding:0;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-areas:"foto titulo" "foto que" "enlaces enlaces";column-gap:14px;row-gap:6px;align-items:start}
+  .tipo h3{grid-area:titulo;font-size:30px;line-height:1;letter-spacing:-.03em;transform:none!important}
+  .tipo .num{display:none}
+  .tipo .que{grid-area:que;font-size:16px;line-height:1.38;max-width:none}
+  .tipo .foto{grid-area:foto;width:104px;height:124px;aspect-ratio:auto;border-radius:14px;align-self:start}
+  .tipo .enlaces{grid-area:enlaces;margin-top:10px;justify-content:space-between;gap:6px 16px}
+  .tipo .flecha{font-size:16px;gap:10px}
+  .tipo .flecha i{width:38px;height:38px}
+  .tipo .mas{font-size:15px}
+  .opinion{padding-block:44px}
+  .opinion .cita-xl{font-size:clamp(30px,8.4vw,40px)}
+}
+@media (max-width:899px){
+  .tipo .ancho{grid-template-areas:"foto titulo" "foto que" "foto mas" "enlaces enlaces"}
+  .tipo .enlaces{display:contents}
+  .tipo .mas{grid-area:mas;align-self:end}
+  .tipo .flecha{grid-area:enlaces;margin-top:8px}
+}
+@media (max-width:899px){
+  .tipo .ancho{grid-template-rows:auto auto 1fr auto;row-gap:4px}
+  .tipo .mas{min-height:30px;padding:0;margin:0;display:inline-flex;align-items:center;justify-self:start}
+  .tipo .flecha{margin-top:10px;min-height:0}
+}
+@media (max-width:899px){
+  .tipo .ancho{grid-template-columns:88px minmax(0,1fr);column-gap:12px}
+  .tipo .foto{width:88px;height:112px}
+  .tipo .que{font-size:15.5px;line-height:1.36}
+  .tipo{padding:14px 14px 16px}
+}
+@media (max-width:899px){.tipos{gap:10px;padding:14px 16px 20px}}
+@media (max-width:899px){.opinion{padding-block:36px}}
+/* Enlaces por zonas en Eventos */
+.zonas{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:4px}
+.pie ul{flex-wrap:wrap}
+/* Títulos de las páginas por zonas */
+.gigante.zona{font-size:clamp(34px,9vw,64px);line-height:.95;letter-spacing:-.045em}
+@media (min-width:900px){.gigante.zona{font-size:clamp(40px,4.4vw,62px)}}
+/* Pie: sin franja crema debajo en móvil (el hueco del botón fijo pasa al pie) */
+@media (max-width:899px){body{padding-bottom:0}.pie{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}}
+/* Tarjetas: flecha separada de «Ver más» */
+.tipo .mas::after{content:"›";margin-left:.35em}
+@media (min-width:900px){.portada .escena{transform:translateY(-26px)}}
+@media (max-width:899px){.opinion{padding-block:30px}}
