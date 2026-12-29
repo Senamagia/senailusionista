@@ -9,7 +9,7 @@ for f, cambios in E.items():
     if not os.path.exists(p):
         print('falta', f); continue
     original = open(p, encoding='utf-8').read()
-    if 'v=202612281815' in original:
+    if 'v=202612282200' in original:
         print('ya estaba', f); continue
     t = re.sub(r'(sena\.(?:css|js))\?v=\d+', r'\1?v=202612211400', original)
     bien = True
